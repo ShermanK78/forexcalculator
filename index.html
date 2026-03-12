@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta tags="margin calculator, position size calculator, stop loss calculator, pip value calculator, profit loss calulator">
+  <meta description="A margin calculator, position size calculator, stop loss calculator, pip value calculator, profit loss calulator">
+  <title>Trading Calculator</title>
+      <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+  <div class="container">
+    <div class="calculator">
+      <div class="header">
+        <div class="header-left">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#fca5a5" stroke-width="2">
+            <rect x="4" y="2" width="16" height="20" rx="2"/>
+            <line x1="8" y1="6" x2="16" y2="6"/>
+            <line x1="8" y1="10" x2="16" y2="10"/>
+            <line x1="8" y1="14" x2="16" y2="14"/>
+            <line x1="8" y1="18" x2="12" y2="18"/>
+          </svg>
+          <div>
+            <div class="header-title">Trading Calculator</div>
+            <div class="header-subtitle">Professional trading calculations with live prices</div>
+          </div>
+        </div>
+        <button class="update-btn" onclick="fetchAllPrices()">
+          <svg id="refresh-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21.5 2v6h-6M2.5 22v-6h6M2 11.5a10 10 0 0 1 18.8-4.3M22 12.5a10 10 0 0 1-18.8 4.2"/>
+          </svg>
+          <span>Update Prices</span>
+        </button>
+      </div>
+      
+     
+      
+      <div class="instrument-section">
+        <label class="instrument-label">Select Instrument</label>
+        <select id="instrument" class="select" onchange="handleInstrumentChange()">
+          <!-- FOREX PAIRS - Real-Time Finance Data API (Currency Exchange Rate) -->
+    <optgroup label="Major Forex Pairs">
+      <option value="EUR/USD">EUR/USD - Euro / US Dollar</option>
+      <option value="GBP/USD">GBP/USD - British Pound / US Dollar</option>
+      <option value="USD/JPY">USD/JPY - US Dollar / Japanese Yen</option>
+      <option value="USD/CHF">USD/CHF - US Dollar / Swiss Franc</option>
+      <option value="AUD/USD">AUD/USD - Australian Dollar / US Dollar</option>
+      <option value="USD/CAD">USD/CAD - US Dollar / Canadian Dollar</option>
+      <option value="NZD/USD">NZD/USD - New Zealand Dollar / US Dollar</option>
+    </optgroup>
+    
+    <optgroup label="Minor Forex Pairs">
+      <option value="EUR/GBP">EUR/GBP - Euro / British Pound</option>
+      <option value="EUR/JPY">EUR/JPY - Euro / Japanese Yen</option>
+      <option value="EUR/CHF">EUR/CHF - Euro / Swiss Franc</option>
+      <option value="EUR/AUD">EUR/AUD - Euro / Australian Dollar</option>
+      <option value="EUR/CAD">EUR/CAD - Euro / Canadian Dollar</option>
+      <option value="EUR/NZD">EUR/NZD - Euro / New Zealand Dollar</option>
+      <option value="GBP/JPY">GBP/JPY - British Pound / Japanese Yen</option>
+      <option value="GBP/CHF">GBP/CHF - British Pound / Swiss Franc</option>
+      <option value="GBP/AUD">GBP/AUD - British Pound / Australian Dollar</option>
+      <option value="GBP/CAD">GBP/CAD - British Pound / Canadian Dollar</option>
+      <option value="GBP/NZD">GBP/NZD - British Pound / New Zealand Dollar</option>
+      <option value="AUD/JPY">AUD/JPY - Australian Dollar / Japanese Yen</option>
+      <option value="AUD/CHF">AUD/CHF - Australian Dollar / Swiss Franc</option>
+      <option value="AUD/CAD">AUD/CAD - Australian Dollar / Canadian Dollar</option>
+      <option value="AUD/NZD">AUD/NZD - Australian Dollar / New Zealand Dollar</option>
+      <option value="CAD/JPY">CAD/JPY - Canadian Dollar / Japanese Yen</option>
+      <option value="CAD/CHF">CAD/CHF - Canadian Dollar / Swiss Franc</option>
+      <option value="CHF/JPY">CHF/JPY - Swiss Franc / Japanese Yen</option>
+      <option value="NZD/JPY">NZD/JPY - New Zealand Dollar / Japanese Yen</option>
+      <option value="NZD/CHF">NZD/CHF - New Zealand Dollar / Swiss Franc</option>
+      <option value="NZD/CAD">NZD/CAD - New Zealand Dollar / Canadian Dollar</option>
+    </optgroup>
+    
+    <optgroup label="Exotic Forex Pairs">
+      <option value="USD/TRY">USD/TRY - US Dollar / Turkish Lira</option>
+      <option value="USD/MXN">USD/MXN - US Dollar / Mexican Peso</option>
+      <option value="USD/ZAR">USD/ZAR - US Dollar / South African Rand</option>
+      <option value="USD/SGD">USD/SGD - US Dollar / Singapore Dollar</option>
+      <option value="USD/HKD">USD/HKD - US Dollar / Hong Kong Dollar</option>
+      <option value="USD/NOK">USD/NOK - US Dollar / Norwegian Krone</option>
+      <option value="USD/SEK">USD/SEK - US Dollar / Swedish Krona</option>
+      <option value="USD/DKK">USD/DKK - US Dollar / Danish Krone</option>
+      <option value="USD/PLN">USD/PLN - US Dollar / Polish Zloty</option>
+      <option value="USD/THB">USD/THB - US Dollar / Thai Baht</option>
+      <option value="USD/CNY">USD/CNY - US Dollar / Chinese Yuan</option>
+      <option value="USD/INR">USD/INR - US Dollar / Indian Rupee</option>
+      <option value="EUR/TRY">EUR/TRY - Euro / Turkish Lira</option>
+      <option value="EUR/NOK">EUR/NOK - Euro / Norwegian Krone</option>
+      <option value="EUR/SEK">EUR/SEK - Euro / Swedish Krona</option>
+      <option value="EUR/DKK">EUR/DKK - Euro / Danish Krone</option>
+      <option value="EUR/PLN">EUR/PLN - Euro / Polish Zloty</option>
+      <option value="GBP/TRY">GBP/TRY - British Pound / Turkish Lira</option>
+      <option value="GBP/NOK">GBP/NOK - British Pound / Norwegian Krone</option>
+      <option value="GBP/SEK">GBP/SEK - British Pound / Swedish Krona</option>
+      <option value="GBP/SGD">GBP/SGD - British Pound / Singapore Dollar</option>
+    </optgroup>
+    
+    <!-- PRECIOUS METALS - Gold Price Live API -->
+    <optgroup label="Precious Metals">
+      <option value="XAU/USD">XAU/USD - Gold</option>
+      <option value="XAG/USD">XAG/USD - Silver</option>
+      <option value="XPT/USD">XPT/USD - Platinum</option>
+      <option value="XPD/USD">XPD/USD - Palladium</option>
+    </optgroup>
+    
+    <!-- US INDICES - Real-Time Finance Data API (Yahoo Finance) -->
+    <optgroup label="US Stock Indices">
+      <option value="^GSPC">^GSPC - S&P 500</option>
+      <option value="^DJI">^DJI - Dow Jones Industrial Average</option>
+      <option value="^IXIC">^IXIC - NASDAQ Composite</option>
+      <option value="^NYA">^NYA - NYSE Composite</option>
+      <option value="^XAX">^XAX - NYSE American Composite</option>
+      <option value="^RUT">^RUT - Russell 2000</option>
+      <option value="^VIX">^VIX - CBOE Volatility Index</option>
+    </optgroup>
+    
+    <!-- EUROPEAN INDICES - Real-Time Finance Data API (Yahoo Finance) -->
+    <optgroup label="European Stock Indices">
+      <option value="^FTSE">^FTSE - FTSE 100 (UK)</option>
+      <option value="^GDAXI">^GDAXI - DAX (Germany)</option>
+      <option value="^FCHI">^FCHI - CAC 40 (France)</option>
+      <option value="^STOXX50E">^STOXX50E - EURO STOXX 50</option>
+      <option value="^N100">^N100 - Euronext 100</option>
+      <option value="^BFX">^BFX - BEL 20 (Belgium)</option>
+      <option value="^AEX">^AEX - AEX (Netherlands)</option>
+      <option value="^SSMI">^SSMI - SMI (Switzerland)</option>
+      <option value="^IBEX">^IBEX - IBEX 35 (Spain)</option>
+      <option value="^FTMIB">^FTMIB - FTSE MIB (Italy)</option>
+    </optgroup>
+    
+    <!-- ASIAN INDICES - Real-Time Finance Data API (Yahoo Finance) -->
+    <optgroup label="Asian Stock Indices">
+      <option value="^N225">^N225 - Nikkei 225 (Japan)</option>
+      <option value="^HSI">^HSI - Hang Seng (Hong Kong)</option>
+      <option value="000001.SS">000001.SS - SSE Composite (China)</option>
+      <option value="^KS11">^KS11 - KOSPI (South Korea)</option>
+      <option value="^TWII">^TWII - Taiwan Weighted</option>
+      <option value="^BSESN">^BSESN - BSE Sensex (India)</option>
+      <option value="^NSEI">^NSEI - Nifty 50 (India)</option>
+      <option value="^AXJO">^AXJO - ASX 200 (Australia)</option>
+      <option value="^STI">^STI - Straits Times (Singapore)</option>
+    </optgroup>
+    
+    <!-- OTHER GLOBAL INDICES -->
+    <optgroup label="Other Global Indices">
+      <option value="^GSPTSE">^GSPTSE - S&P/TSX Composite (Canada)</option>
+      <option value="^BVSP">^BVSP - Ibovespa (Brazil)</option>
+      <option value="^MXX">^MXX - IPC (Mexico)</option>
+      <option value="^TA125.TA">^TA125.TA - TA-125 (Israel)</option>
+    </optgroup>
+        </select>
+        <div class="instrument-info">
+          <span>Type: <strong id="instrument-type">forex</strong></span>
+          <span id="current-price"></span>
+        </div>
+      </div>
+      
+      <div class="tabs">
+        <button class="tab active" onclick="switchTab('margin')">Margin</button>
+        <button class="tab" onclick="switchTab('profit')">Profit/Loss</button>
+        <button class="tab" onclick="switchTab('sizepips')">Size (Pips)</button>
+        <button class="tab" onclick="switchTab('sizeprice')">Size (Price)</button>
+        <button class="tab" onclick="switchTab('pipvalue')">Pip Value</button>
+      </div>
+      
+      <div class="content">
+        <div id="tab-margin" class="tab-content active">
+          <h2 style="font-size: 24px; margin-bottom: 24px; color: #fecaca;">Margin Required</h2>
+          
+          <div class="form-group">
+            <label class="label">Leverage</label>
+            <select id="margin-leverage" class="select" onchange="calculateMargin()">
+              <option value="10">1:10</option>
+              <option value="20">1:20</option>
+              <option value="30">1:30</option>
+              <option value="50">1:50</option>
+              <option value="100" selected>1:100</option>
+              <option value="200">1:200</option>
+              <option value="500">1:500</option>
+            </select>
+          </div>
+          
+          <div class="form-group">
+            <label class="label">Lot Size</label>
+            <input type="number" id="margin-lots" class="input" value="1" step="0.01" onchange="calculateMargin()">
+          </div>
+          
+          <div class="form-group">
+            <label class="label">Current Price</label>
+            <input type="number" id="margin-price" class="input" value="1.0950" step="0.0001" onchange="calculateMargin()">
+          </div>
+          
+          <div class="result-box">
+            <div class="result-label">Margin Required</div>
+            <div class="result-value" id="margin-result">$0.00</div>
+          </div>
+        </div>
+        
+        <div id="tab-profit" class="tab-content">
+          <h2 style="font-size: 24px; margin-bottom: 24px; color: #fecaca;">Profit/Loss Calculator</h2>
+          
+          <div class="form-group">
+            <label class="label">Direction</label>
+            <div class="direction-btns">
+              <button class="direction-btn active" onclick="setDirection('long')">Long (Buy)</button>
+              <button class="direction-btn" onclick="setDirection('short')">Short (Sell)</button>
+            </div>
+          </div>
+          
+          <div class="form-group">
+            <label class="label">Entry Price</label>
+            <input type="number" id="profit-entry" class="input" value="1.0950" step="0.0001" onchange="calculateProfit()">
+          </div>
+          
+          <div class="form-group">
+            <label class="label">Exit Price</label>
+            <input type="number" id="profit-exit" class="input" value="1.1000" step="0.0001" onchange="calculateProfit()">
+          </div>
+          
+          <div class="form-group">
+            <label class="label">Lot Size</label>
+            <input type="number" id="profit-lots" class="input" value="1" step="0.01" onchange="calculateProfit()">
+          </div>
+          
+          <div class="result-box">
+            <div class="result-label" id="profit-label">Profit</div>
+            <div class="result-value" id="profit-result">$0.00</div>
+          </div>
+        </div>
+        
+        <div id="tab-sizepips" class="tab-content">
+          <h2 style="font-size: 24px; margin-bottom: 24px; color: #fecaca;">Position Size by Pips</h2>
+          <div id="pip-calculator">
+            <div class="form-row">
+              <div class="form-group">
+                <label class="label">Account Size ($)</label>
+                <input type="number" id="pip-account-size" class="input" value="10000" step="100" onchange="calculatePipSize()">
+              </div>
+              <div class="form-group">
+                <label class="label">Risk (%)</label>
+                <input type="number" id="pip-risk-percent" class="input" value="1" step="0.1" onchange="calculatePipSize()">
+              </div>
+            </div>
+            
+            <div class="form-group">
+              <label class="label">Stop Loss (Pips)</label>
+              <input type="number" id="pip-stoploss" class="input" value="50" step="1" onchange="calculatePipSize()">
+            </div>
+            
+            <div class="result-box">
+              <div class="result-label">Recommended Lot Size</div>
+              <div class="result-value" id="pip-size-result">0.00 lots</div>
+              <div style="color: #fca5a5; font-size: 14px; margin-top: 8px;" id="pip-risk-calc-display">Risk Amount: $100.00</div>
+            </div>
+          </div>
+          <div id="pip-warning" class="warning-box" style="display: none;">
+            Pip-based calculations are only available for Forex pairs and Metals.
+          </div>
+        </div>
+        
+        <div id="tab-sizeprice" class="tab-content">
+          <h2 style="font-size: 24px; margin-bottom: 24px; color: #fecaca;">Position Size by Price</h2>
+          
+          <div class="form-row">
+            <div class="form-group">
+              <label class="label">Account Size ($)</label>
+              <input type="number" id="price-account-size" class="input" value="10000" step="100" onchange="calculatePriceSize()">
+            </div>
+            <div class="form-group">
+              <label class="label">Risk (%)</label>
+              <input type="number" id="price-risk-percent" class="input" value="1" step="0.1" onchange="calculatePriceSize()">
+            </div>
+          </div>
+          
+          <div class="form-group">
+            <label class="label">Entry Price</label>
+            <input type="number" id="price-entry" class="input" value="1.0950" step="0.0001" onchange="calculatePriceSize()">
+          </div>
+          
+          <div class="form-group">
+            <label class="label">Stop Loss Price</label>
+            <input type="number" id="price-stoploss" class="input" value="1.0900" step="0.0001" onchange="calculatePriceSize()">
+          </div>
+          
+          <div class="result-box">
+            <div class="result-label">Recommended Lot Size</div>
+            <div class="result-value" id="price-size-result">0.00 lots</div>
+            <div style="color: #fca5a5; font-size: 14px; margin-top: 8px;" id="price-risk-calc-display">Risk Amount: $100.00</div>
+          </div>
+        </div>
+        
+        <div id="tab-pipvalue" class="tab-content">
+          <h2 style="font-size: 24px; margin-bottom: 24px; color: #fecaca;">Pip Value Calculator</h2>
+          <div id="pipvalue-calculator">
+            <div class="form-group">
+              <label class="label">Lot Size</label>
+              <input type="number" id="pipvalue-lots" class="input" value="1" step="0.01" onchange="calculatePipValue()">
+            </div>
+            
+            <div class="result-box">
+              <div class="result-label">Value Per Pip</div>
+              <div class="result-value" id="pipvalue-result">$10.00</div>
+              <div style="color: #f87171; font-size: 14px; margin-top: 8px;">For standard USD account</div>
+            </div>
+          </div>
+          <div id="pipvalue-warning" class="warning-box" style="display: none;">
+            Pip value calculations are only available for Forex pairs and Metals.
+          </div>
+        </div>
+      </div>
+    </div>
+    
+   
+        <script src="script.js"></script>
+
+  </body>
+</html>
